@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تفاصيل المنتج - نوفا ماركت</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="product-page">
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">NOVA MARKET</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html" class="nav-link">الرئيسية</a>
+      <a href="index.html#categories" class="nav-link">الأقسام</a>
+      <a href="#" class="nav-link cart-nav-btn" id="openCartBtn">
+        السلة <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="قائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-bar">
+  <div class="container">
+    <a href="index.html">الرئيسية</a>
+    <span>›</span>
+    <span id="breadcrumbTitle">المنتج</span>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL -->
+<section class="product-detail-section">
+  <div class="container">
+    <button class="back-btn" onclick="history.back()">← العودة للخلف</button>
+
+    <div id="productLoading" class="loading-state">
+      <div class="spinner"></div>
+      <p>جاري تحميل المنتج...</p>
+    </div>
+
+    <div id="productError" class="error-state hidden">
+      <div class="error-icon">😕</div>
+      <h2>المنتج غير موجود</h2>
+      <p>لم يتم العثور على المنتج المطلوب</p>
+      <a href="index.html" class="btn btn-primary">العودة للرئيسية</a>
+    </div>
+
+    <div id="productContent" class="product-detail hidden">
+      <div class="product-gallery">
+        <div class="main-image-wrap">
+          <img id="mainImage" src="" alt="" class="main-image" />
+          <button class="gallery-arrow gallery-prev" id="galleryPrev">‹</button>
+          <button class="gallery-arrow gallery-next" id="galleryNext">›</button>
+          <span class="product-badge" id="productCategory"></span>
+        </div>
+        <div class="thumbnails" id="thumbnails"></div>
+      </div>
+
+      <div class="product-info">
+        <div class="product-category-tag" id="productCategoryTag"></div>
+        <h1 class="product-title" id="productTitle"></h1>
+        <div class="product-price-wrap">
+          <span class="product-price" id="productPrice"></span>
+          <span class="price-label">دج</span>
+        </div>
+        <div class="product-description" id="productDescription"></div>
+
+        <div class="product-actions">
+          <div class="quantity-wrap">
+            <label>الكمية:</label>
+            <div class="quantity-control">
+              <button class="qty-btn" id="qtyMinus">−</button>
+              <span class="qty-value" id="qtyValue">1</span>
+              <button class="qty-btn" id="qtyPlus">+</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-add-cart" id="addToCartBtn">
+            🛒 أضف إلى السلة
+          </button>
+          <button class="btn btn-whatsapp btn-order-now" id="orderNowBtn">
+            📲 اطلب الآن عبر واتساب
+          </button>
+        </div>
+
+        <div class="product-features">
+          <div class="feature-item"><span>✅</span><p>توصيل لجميع الولايات</p></div>
+          <div class="feature-item"><span>🔒</span><p>دفع آمن عند الاستلام</p></div>
+          <div class="feature-item"><span>↩️</span><p>ضمان استرجاع المنتج</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 سلة المشتريات</h3>
+    <button class="close-btn" id="closeCartBtn">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>السلة فارغة</p>
+      <span>أضف منتجات للسلة</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>المجموع:</span>
+      <strong id="cartTotal">0 دج</strong>
+    </div>
+    <button class="btn btn-primary btn-full" id="checkoutBtn">إتمام الطلب ←</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📋 تفاصيل الطلب</h3>
+      <button class="close-btn" id="closeCheckoutBtn">✕</button>
+    </div>
+    <form class="checkout-form" id="checkoutForm">
+      <div class="form-group">
+        <label>الاسم الكامل *</label>
+        <input type="text" id="fullName" placeholder="أدخل اسمك الكامل" required />
+      </div>
+      <div class="form-group">
+        <label>رقم الهاتف *</label>
+        <input type="tel" id="phone" placeholder="05XXXXXXXX" required />
+      </div>
+      <div class="form-group">
+        <label>الولاية *</label>
+        <select id="wilaya" required>
+          <option value="">اختر الولاية</option>
+          <option>01 - أدرار</option><option>02 - الشلف</option><option>03 - الأغواط</option>
+          <option>04 - أم البواقي</option><option>05 - باتنة</option><option>06 - بجاية</option>
+          <option>07 - بسكرة</option><option>08 - بشار</option><option>09 - البليدة</option>
+          <option>10 - البويرة</option><option>11 - تمنراست</option><option>12 - تبسة</option>
+          <option>13 - تلمسان</option><option>14 - تيارت</option><option>15 - تيزي وزو</option>
+          <option>16 - الجزائر</option><option>17 - الجلفة</option><option>18 - جيجل</option>
+          <option>19 - سطيف</option><option>20 - سعيدة</option><option>21 - سكيكدة</option>
+          <option>22 - سيدي بلعباس</option><option>23 - عنابة</option><option>24 - قالمة</option>
+          <option>25 - قسنطينة</option><option>26 - المدية</option><option>27 - مستغانم</option>
+          <option>28 - المسيلة</option><option>29 - معسكر</option><option>30 - ورقلة</option>
+          <option>31 - وهران</option><option>32 - البيض</option><option>33 - إليزي</option>
+          <option>34 - برج بوعريريج</option><option>35 - بومرداس</option><option>36 - الطارف</option>
+          <option>37 - تندوف</option><option>38 - تيسمسيلت</option><option>39 - الوادي</option>
+          <option>40 - خنشلة</option><option>41 - سوق أهراس</option><option>42 - تيبازة</option>
+          <option>43 - ميلة</option><option>44 - عين الدفلى</option><option>45 - النعامة</option>
+          <option>46 - عين تيموشنت</option><option>47 - غرداية</option><option>48 - غليزان</option>
+          <option>49 - تيميمون</option><option>50 - برج باجي مختار</option>
+          <option>51 - أولاد جلال</option><option>52 - بني عباس</option>
+          <option>53 - عين صالح</option><option>54 - عين قزام</option>
+          <option>55 - تقرت</option><option>56 - جانت</option><option>57 - المغير</option><option>58 - المنيعة</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>العنوان التفصيلي *</label>
+        <input type="text" id="address" placeholder="الحي، الشارع، رقم المنزل..." required />
+      </div>
+      <div class="form-group">
+        <label>ملاحظات إضافية</label>
+        <textarea id="notes" placeholder="أي ملاحظات أو تعليمات خاصة..." rows="3"></textarea>
+      </div>
+      <button type="submit" class="btn btn-whatsapp btn-full">
+        <span>📲</span> تأكيد الطلب عبر واتساب
+      </button>
+    </form>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>© 2024 NOVA MARKET - جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

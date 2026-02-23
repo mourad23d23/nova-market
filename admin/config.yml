@@ -1,0 +1,40 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "products"
+    label: "المنتجات"
+    folder: "data/products"
+    create: true
+    slug: "{{slug}}"
+    format: "json"
+    fields:
+      - { label: "معرف المنتج", name: "id", widget: "string" }
+      - { label: "اسم المنتج", name: "title", widget: "string" }
+      - { label: "السعر", name: "price", widget: "number" }
+      - { label: "الوصف", name: "description", widget: "text" }
+      - label: "القسم"
+        name: "category"
+        widget: "select"
+        options:
+          - "ملابس"
+          - "أحذية"
+          - "إلكترونيات"
+          - "كمبيوتر و إعلام آلي"
+          - "اكسسوارات هاتف"
+          - "اكسسوارات سيارات"
+          - "منتجات منزلية"
+          - "ديكورات منزلية"
+          - "ألعاب أطفال"
+          - "عطور و مواد تجميل"
+      - label: "صور المنتج"
+        name: "images"
+        widget: "list"
+        field:
+          label: "صورة"
+          name: "image"
+          widget: "image"

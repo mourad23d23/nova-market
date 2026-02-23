@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نوفا ماركت - أفضل المنتجات بأفضل الأسعار</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">NOVA MARKET</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html" class="nav-link active">الرئيسية</a>
+      <a href="#categories" class="nav-link">الأقسام</a>
+      <a href="#" class="nav-link cart-nav-btn" id="openCartBtn">
+        السلة <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="قائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <div class="hero-tag">🛍️ متجر إلكتروني موثوق</div>
+    <h1 class="hero-title">أفضل المنتجات<br/><span>بأفضل الأسعار</span></h1>
+    <p class="hero-subtitle">اكتشف آلاف المنتجات من مختلف الفئات بجودة عالية وأسعار تنافسية مع توصيل سريع لكل الولايات</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn btn-primary">تسوق الآن ←</a>
+      <a href="#categories" class="btn btn-outline">تصفح الأقسام</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>+500</strong><span>منتج</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>48</strong><span>ولاية</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>100%</strong><span>أمان</span></div>
+    </div>
+  </div>
+  <div class="hero-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">تصفح <span>الأقسام</span></h2>
+      <p class="section-sub">اختر القسم الذي يناسبك</p>
+    </div>
+    <div class="categories-grid">
+      <button class="cat-card active" data-category="all">
+        <div class="cat-icon">🏪</div>
+        <div class="cat-name">الكل</div>
+      </button>
+      <button class="cat-card" data-category="ملابس">
+        <div class="cat-icon">👗</div>
+        <div class="cat-name">ملابس</div>
+      </button>
+      <button class="cat-card" data-category="أحذية">
+        <div class="cat-icon">👟</div>
+        <div class="cat-name">أحذية</div>
+      </button>
+      <button class="cat-card" data-category="إلكترونيات">
+        <div class="cat-icon">📱</div>
+        <div class="cat-name">إلكترونيات</div>
+      </button>
+      <button class="cat-card" data-category="كمبيوتر و إعلام آلي">
+        <div class="cat-icon">💻</div>
+        <div class="cat-name">كمبيوتر و إعلام آلي</div>
+      </button>
+      <button class="cat-card" data-category="اكسسوارات هاتف">
+        <div class="cat-icon">🔌</div>
+        <div class="cat-name">اكسسوارات هاتف</div>
+      </button>
+      <button class="cat-card" data-category="اكسسوارات سيارات">
+        <div class="cat-icon">🚗</div>
+        <div class="cat-name">اكسسوارات سيارات</div>
+      </button>
+      <button class="cat-card" data-category="منتجات منزلية">
+        <div class="cat-icon">🏠</div>
+        <div class="cat-name">منتجات منزلية</div>
+      </button>
+      <button class="cat-card" data-category="ديكورات منزلية">
+        <div class="cat-icon">🪴</div>
+        <div class="cat-name">ديكورات منزلية</div>
+      </button>
+      <button class="cat-card" data-category="ألعاب أطفال">
+        <div class="cat-icon">🧸</div>
+        <div class="cat-name">ألعاب أطفال</div>
+      </button>
+      <button class="cat-card" data-category="عطور و مواد تجميل">
+        <div class="cat-icon">🌸</div>
+        <div class="cat-name">عطور و مواد تجميل</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">منتجاتنا <span>المميزة</span></h2>
+      <p class="section-sub" id="productsCount">جاري التحميل...</p>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>جاري تحميل المنتجات...</p>
+      </div>
+    </div>
+    <div class="no-products hidden" id="noProducts">
+      <div class="no-products-icon">📦</div>
+      <h3>لا توجد منتجات في هذا القسم</h3>
+      <p>جرب قسماً آخر أو تصفح جميع المنتجات</p>
+      <button class="btn btn-primary" onclick="filterProducts('all')">عرض الكل</button>
+    </div>
+  </div>
+</section>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 سلة المشتريات</h3>
+    <button class="close-btn" id="closeCartBtn">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>السلة فارغة</p>
+      <span>أضف منتجات للسلة</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>المجموع:</span>
+      <strong id="cartTotal">0 دج</strong>
+    </div>
+    <button class="btn btn-primary btn-full" id="checkoutBtn">إتمام الطلب ←</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📋 تفاصيل الطلب</h3>
+      <button class="close-btn" id="closeCheckoutBtn">✕</button>
+    </div>
+    <form class="checkout-form" id="checkoutForm">
+      <div class="form-group">
+        <label>الاسم الكامل *</label>
+        <input type="text" id="fullName" placeholder="أدخل اسمك الكامل" required />
+      </div>
+      <div class="form-group">
+        <label>رقم الهاتف *</label>
+        <input type="tel" id="phone" placeholder="05XXXXXXXX" required />
+      </div>
+      <div class="form-group">
+        <label>الولاية *</label>
+        <select id="wilaya" required>
+          <option value="">اختر الولاية</option>
+          <option>01 - أدرار</option><option>02 - الشلف</option><option>03 - الأغواط</option>
+          <option>04 - أم البواقي</option><option>05 - باتنة</option><option>06 - بجاية</option>
+          <option>07 - بسكرة</option><option>08 - بشار</option><option>09 - البليدة</option>
+          <option>10 - البويرة</option><option>11 - تمنراست</option><option>12 - تبسة</option>
+          <option>13 - تلمسان</option><option>14 - تيارت</option><option>15 - تيزي وزو</option>
+          <option>16 - الجزائر</option><option>17 - الجلفة</option><option>18 - جيجل</option>
+          <option>19 - سطيف</option><option>20 - سعيدة</option><option>21 - سكيكدة</option>
+          <option>22 - سيدي بلعباس</option><option>23 - عنابة</option><option>24 - قالمة</option>
+          <option>25 - قسنطينة</option><option>26 - المدية</option><option>27 - مستغانم</option>
+          <option>28 - المسيلة</option><option>29 - معسكر</option><option>30 - ورقلة</option>
+          <option>31 - وهران</option><option>32 - البيض</option><option>33 - إليزي</option>
+          <option>34 - برج بوعريريج</option><option>35 - بومرداس</option><option>36 - الطارف</option>
+          <option>37 - تندوف</option><option>38 - تيسمسيلت</option><option>39 - الوادي</option>
+          <option>40 - خنشلة</option><option>41 - سوق أهراس</option><option>42 - تيبازة</option>
+          <option>43 - ميلة</option><option>44 - عين الدفلى</option><option>45 - النعامة</option>
+          <option>46 - عين تيموشنت</option><option>47 - غرداية</option><option>48 - غليزان</option>
+          <option>49 - تيميمون</option><option>50 - برج باجي مختار</option>
+          <option>51 - أولاد جلال</option><option>52 - بني عباس</option>
+          <option>53 - عين صالح</option><option>54 - عين قزام</option>
+          <option>55 - تقرت</option><option>56 - جانت</option><option>57 - المغير</option><option>58 - المنيعة</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>العنوان التفصيلي *</label>
+        <input type="text" id="address" placeholder="الحي، الشارع، رقم المنزل..." required />
+      </div>
+      <div class="form-group">
+        <label>ملاحظات إضافية</label>
+        <textarea id="notes" placeholder="أي ملاحظات أو تعليمات خاصة..." rows="3"></textarea>
+      </div>
+      <button type="submit" class="btn btn-whatsapp btn-full">
+        <span>📲</span> تأكيد الطلب عبر واتساب
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="logo"><span class="logo-icon">✦</span><span class="logo-text">NOVA MARKET</span></div>
+      <p>متجرك الإلكتروني الموثوق للتسوق الذكي</p>
+    </div>
+    <div class="footer-links">
+      <h4>روابط سريعة</h4>
+      <a href="#categories">الأقسام</a>
+      <a href="#products">المنتجات</a>
+    </div>
+    <div class="footer-contact">
+      <h4>تواصل معنا</h4>
+      <a href="https://wa.me/213673005445" target="_blank">📲 واتساب</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 NOVA MARKET - جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
